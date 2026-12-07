@@ -33,9 +33,10 @@ Repositories to access data:
 - `Track Repository` - repository, that provides access to manage artist's published tracks
 - `Playlist Repository` - repository, that provides access to manage user's playlists
 - `Artist Stats Repository` - repository, that provides access to manage artist's listen statistics
+- `Session Repository` - repository, that provides access to manage sessions between client and server
 
 ## Database
-Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, playlists and artist stats.
+Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, playlists, artist stats and sessions.
 
 ## External Intergrations
 
@@ -44,20 +45,23 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 
 ## Component Interfaces
 
-| Component               | Provided Interface  | Required Interface |
-|-------------------------|---------------------|--------------------|
-| Auth Provider           | IAuthProvider       | -                  |
-| Cloud Storage           | IStorage            | -                  |
-| PostgreSQL Database     | IDatabase           | -                  |
-| Session Controller      | ISessionAPI         | REST API           |
-| Artist Controller       | IArtistAPI          | REST API           |
-| Playback Controller     | IPlaybackAPI        | REST API           |
-| Playlist Controller     | IPlaylistAPI        | REST API           |
-| Auth Service            | IAuthentication     | IUserRepository, IAuthProvider |
-| Artist Service          | IArtistManagement   | IArtistRepository, ITrackRepository, IAlbumRepository, IArtistStatsRepository |
-| Playlist Service        | IPlaylistManagement | IPlaylistRepository, ITrackRepository |
-| Track Streaming Service | ITrackStreaming     | ITrackRepository, IStorage |
+| Component                | Provided Interface  | Required Interface  |
+|--------------------------|---------------------|---------------------|
+| Auth Provider            | IAuthProvider       | -                   |
+| Cloud Storage            | IStorage            | -                   |
+| PostgreSQL Database      | IDatabase           | -                   |
+| Auth Interface           | -                   | ISessionAPI         |
+| Artist Profile Interface | -                   | IArtistAPI          |
+| Track Player Interface   | -                   | IPlaybackAPI        |
+| Playlist Interface       | -                   | IPlaylistAPI        |
+| Session Controller       | ISessionAPI         | IAuthentication     |
+| Artist Controller        | IArtistAPI          | IArtistManagement   |
+| Playback Controller      | IPlaybackAPI        | IPlaybackManagement |
+| Playlist Controller      | IPlaylistAPI        | IPlaylistManagement |
+| Auth Service             | IAuthentication     | IUserRepository, ISessionRepository, IAuthProvider |
+| Artist Service           | IArtistManagement   | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
+| Playlist Service         | IPlaylistManagement | IPlaylistRepository, ITrackRepository |
+| Playback Service         | IPlaybackManagement | ITrackStreaming, IArtistStatsRepository |
+| Track Streaming Service  | ITrackStreaming     | ITrackRepository, IStorage |
 
 All of the repositories provide `I_XXX_Repository` interface, and all of them require `IDatabase` interface. <br>
-Note: `REST API` as required interface for all controllers means that these specific controllers only send or recieve server GET/POST messages, but not executing operations.
-Corresponding services are reponsible for executing operations and they have specific required interfaces.
