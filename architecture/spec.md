@@ -65,3 +65,36 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Track Streaming Service  | ITrackStreaming     | ITrackRepository, IStorage |
 
 All of the repositories provide `I_XXX_Repository` interface, and all of them require `IDatabase` interface. <br>
+
+## System Boundary
+
+### Inside System
+- UI Components:
+  - Auth Interface
+  - Artist Profile Interface
+  - Track Player Interface
+  - Playlist Interface
+- API Components:
+  - Session Controller
+  - Artist Controller
+  - Playback Controller
+  - Playlist Controller
+- Business Services
+  - Auth Service
+  - Artist Service
+  - Playback Service
+  - Playlist Service
+  - Track Streaming Service
+- Data Access Components:
+  - User Repository
+  - Session Repository
+  - Artist Repository
+  - Album Repository
+  - Track Repository
+  - Playlist Repository
+  - Artist Stats Repository
+- PostgreSQL Database
+
+### Outside System
+- Auth Provider
+- Cloud Storage
