@@ -11,3 +11,10 @@
 
 ### Changes
 Commit: https://github.com/Na3aR5/Music-Service/commit/bd8d45433a9a7cc06525ae0b288723c63c5a3141
+
+## Prompt 2
+### Prompt Message
+Згенеруй діаграму компонентів на основі прописаного spec.md.
+
+### Result
+Generated component diagram: https://github.com/Na3aR5/Music-Service/commit/566f9fab5288299bd9c628d7daabc7f909bb809c
