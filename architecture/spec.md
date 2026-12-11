@@ -21,7 +21,8 @@ Components, that accept UI queries and pass them into the server:
 Server services, that accept client queries and execute them:
 - `Auth Service` - service, that executes user registration and login. Also creates sessions
 - `Artist Service` - service, that executes tracks and albums publishing, manages artist profile, updates artist's listen statistic
-- `Playlist Service` - service, that executes all playlist specific queries
+- `Playlist Service` - service, that executes all playlist management queries (creation, deletion)
+- `Playlist Track Service` service, that manages playlists' tracks specifically (track addition / removal, tracks position management)
 - `Track Streaming Service` - service, that streams track playback data, which `Track Player Interface` should accept
 
 ## Data Access
@@ -32,13 +33,14 @@ Repositories to access data:
 - `Album Repository` - repository, that provides access to manage artist's published albums
 - `Track Repository` - repository, that provides access to manage artist's published tracks
 - `Playlist Repository` - repository, that provides access to manage user's playlists
+- `Playlist Track Repository` repository, that provides access to playlists' tracks specifically
 - `Artist Stats Repository` - repository, that provides access to manage artist's listen statistics
 - `Session Repository` - repository, that provides access to manage sessions between client and server
 
 ## Database
 Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, playlists, artist stats and sessions.
 
-## External Intergrations
+## External Integrations
 
 - `Auth Provider` - authorization through third-party accounts
 - `Cloud Storage` - track files storing
@@ -61,6 +63,7 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Auth Service             | IAuthentication     | IUserRepository, ISessionRepository, IAuthProvider |
 | Artist Service           | IArtistManagement   | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
 | Playlist Service         | IPlaylistManagement | IPlaylistRepository, ITrackRepository |
+| Playlist Track Service   | IPlaylistTrackManagement | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
 | Playback Service         | IPlaybackManagement | ITrackStreaming, IArtistStatsRepository |
 | Track Streaming Service  | ITrackStreaming     | ITrackRepository, IStorage |
 
