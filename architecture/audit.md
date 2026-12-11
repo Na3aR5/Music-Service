@@ -47,6 +47,7 @@
 | Session Controller → Auth Service | Delegates authentication operations |
 | Artist Controller → Artist Service | Delegates artist management and publishing |
 | Followed Artists Controller → Followed Artists Service | Delegates follow/unfollow operations |
+| Monthly Stats Controller → Monthly Stats Service | Delegates stats calculating |
 | Playback Controller → Playback Service | Delegates playback operations |
 | Playlist Controller → Playlist Service | Delegates playlist operations |
 | Playlist Service → Playlist Track Service | Delegates playlist track management |
@@ -57,6 +58,8 @@
 | Artist Service → Album Repository | Manages album metadata |
 | Artist Service → Cloud Storage | Stores uploaded audio files |
 | Followed Artists Service → Artist Follower Repository | Manages artist-follow relationships |
+| Monthly Stats Service → Artist Repository | Requests artist info |
+| Monthly Stats Service → ArtistMonthlyStats | Manages artist monthly stats |
 | Playlist Service → Playlist Repository | Manages playlists |
 | Playlist Track Service → Playlist Track Repository | Manages playlist tracks |
 | Track Streaming Service → Track Repository | Retrieves track metadata |
