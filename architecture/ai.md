@@ -18,3 +18,7 @@ Commit: https://github.com/Na3aR5/Music-Service/commit/bd8d45433a9a7cc06525ae0b2
 
 ### Result
 Generated component diagram: https://github.com/Na3aR5/Music-Service/commit/566f9fab5288299bd9c628d7daabc7f909bb809c
+
+## Prompt 3
+### Prompt Message
+Проаналізуй виправлений spec.md та audit.md. Якщо є якісь описки, невідповідності або неоднозначності - скажи. <br>
