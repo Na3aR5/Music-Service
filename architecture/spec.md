@@ -22,11 +22,12 @@ Components, that accept UI queries and pass them into the server:
 ## Services
 
 Server services, that accept client queries and execute them:
-- `Auth Service` - service, that executes user registration and login. Also creates sessions
+- `Auth Service` - service, that execuctes user registration and login using credentials only (email, name, password)
 - `Artist Service` - service, that executes tracks and albums publishing, manages artist profile
 - `Followed Artists Service` - service, that executes follow/unfollow artist queries
 - `Monthly Stats Service` - service, that calculates artist's monthly statistic
 - `Playlist Service` - service, that executes all playlist management queries (creation, deletion)
+- `Playback Service` - service, that executes all playback relative queries (stop, play, next/previous track)
 - `Playlist Track Service` service, that manages playlists' tracks specifically (track addition / removal, tracks position management)
 - `Track Streaming Service` - service, that streams track playback data, which `Track Player Interface` should accept
 
@@ -55,7 +56,6 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 
 | Component                    | Provided Interface         | Required Interface  |
 |------------------------------|----------------------------|---------------------|
-| Auth Provider                | IAuthProvider              | -                   |
 | Cloud Storage                | IStorage                   | -                   |
 | Monthly Statistics Scheduler | IMonthlyStatsScheduler     | -                   |
 | PostgreSQL Database          | IDatabase                  | -                   |
@@ -119,6 +119,5 @@ All of the repositories provide `I_XXX_Repository` interface, and all of them re
 - PostgreSQL Database
 
 ### Outside System
-- Auth Provider
 - Cloud Storage
 - Monthly Statistics Scheduler
