@@ -40,7 +40,7 @@ Repositories to access data:
 - `Track Repository` - repository, that provides access to manage artist's published tracks
 - `Artist Follower Repository` - repository, that provides access to manage artists followers
 - `Playlist Repository` - repository, that provides access to manage user's playlists
-- `Playlist Track Repository` repository, that provides access to playlists' tracks specifically
+- `Playlist Track Repository` - repository, that provides access to playlists' tracks specifically
 - `Artist Stats Repository` - repository, that provides access to manage artist's listen statistics
 - `Session Repository` - repository, that provides access to manage sessions between client and server
 
@@ -49,15 +49,15 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 
 ## External Integrations
 
-- `Auth Provider` - authorization through third-party accounts
 - `Cloud Storage` - track files storing
+- `Monthly Statistics Scheduler` - schedules calculation of artist's monthly statistic
 
 ## Component Interfaces
 
 | Component                    | Provided Interface         | Required Interface  |
 |------------------------------|----------------------------|---------------------|
-| Cloud Storage                | IStorage                   | -                   |
-| Monthly Statistics Scheduler | IMonthlyStatsScheduler     | -                   |
+| <<external>> Cloud Storage                | IStorage                   | -                   |
+| <<external>> Monthly Statistics Scheduler | -                          | IMonthlyStatsAPI    |
 | PostgreSQL Database          | IDatabase                  | -                   |
 | Auth Interface               | -                          | ISessionAPI         |
 | Artist Profile Interface     | -                          | IArtistAPI          |
@@ -70,11 +70,11 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Monthly Stats Controller     | IMonthlyStatsAPI           | IMonthlyStatsManagement |
 | Playback Controller          | IPlaybackAPI               | IPlaybackManagement |
 | Playlist Controller          | IPlaylistAPI               | IPlaylistManagement |
-| Auth Service                 | IAuthentication            | IUserRepository, ISessionRepository, IAuthProvider |
+| Auth Service                 | IAuthentication            | IUserRepository, ISessionRepository |
 | Artist Service               | IArtistManagement          | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
 | Followed Artists Service     | IArtistFollowersManagement | IUserRepository, IArtistRepository, IArtistFollowerRepository |
 | Monthly Stats Service        | IMonthlyStatsManagement    | IArtistRepository, IArtistStatsRepository |
-| Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository |
+| Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository, IPlaylistTrackManagement |
 | Playlist Track Service       | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
 | Playback Service             | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
 | Track Streaming Service      | ITrackStreaming            | ITrackRepository, IStorage |
