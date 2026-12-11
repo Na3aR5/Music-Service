@@ -14,10 +14,6 @@ Define the system's actors, functional requirements using EARS, user stories, us
   - Type: Person / Specialized Platform User
   - Main goals: manage an artist profile, publish tracks and albums, inspect monthly statistics.
 
-### Audio Delivery Service
-  - Type: External System
-  - Main goals: deliver audio data required for playback.
-
 ### Monthly Statistics Scheduler
   - Type: External System
   - Main goals: trigger monthly statistics processing.
