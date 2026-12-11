@@ -14,7 +14,8 @@ UI-Components:
 Components, that accept UI queries and pass them into the server:
 - `Session Controller` - component, that handles user registration and login queries
 - `Artist Controller` - component, that handles tracks and albums publishing by specific artist and manages artist profile
-- `Followed Artists Controller` - component, that handles follow/unfollow artist queries.
+- `Followed Artists Controller` - component, that handles follow/unfollow artist queries
+- `Monthly Stats Controller` - component, that handles artist's statistic calculation query
 - `Playback Controller` - component, that handles tracks playback (play, pause, next/previous track, set volume)
 - `Playlist Controller` - component, that handles all operations, related to playlists (create, delete, add/remove track from playlist, change tracks order)
 
@@ -24,6 +25,7 @@ Server services, that accept client queries and execute them:
 - `Auth Service` - service, that executes user registration and login. Also creates sessions
 - `Artist Service` - service, that executes tracks and albums publishing, manages artist profile
 - `Followed Artists Service` - service, that executes follow/unfollow artist queries
+- `Monthly Stats Service` - service, that calculates artist's monthly statistic
 - `Playlist Service` - service, that executes all playlist management queries (creation, deletion)
 - `Playlist Track Service` service, that manages playlists' tracks specifically (track addition / removal, tracks position management)
 - `Track Streaming Service` - service, that streams track playback data, which `Track Player Interface` should accept
@@ -65,11 +67,13 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Session Controller           | ISessionAPI                | IAuthentication     |
 | Artist Controller            | IArtistAPI                 | IArtistManagement   |
 | Followed Artists Controller  | IArtistFollowersAPI        | IArtistFollowersManagement |
+| Monthly Stats Controller     | IMonthlyStatsAPI           | IMonthlyStatsScheduler |
 | Playback Controller          | IPlaybackAPI               | IPlaybackManagement |
 | Playlist Controller          | IPlaylistAPI               | IPlaylistManagement |
 | Auth Service                 | IAuthentication            | IUserRepository, ISessionRepository, IAuthProvider |
 | Artist Service               | IArtistManagement          | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
 | Followed Artists Service     | IArtistFollowersManagement | IUserRepository, IArtistRepository, IArtistFollowerRepository |
+| Monthly Stats Service        | IMonthlyStatsManagement    | IArtistRepository, IArtistStatsRepository |
 | Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository |
 | Playlist Track Service       | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
 | Playback Service             | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
@@ -92,6 +96,7 @@ All of the repositories provide `I_XXX_Repository` interface, and all of them re
   - Playback Controller
   - Playlist Controller
   - Followed Artists Controller
+  - Monthly Stats Controller
 - Business Services
   - Auth Service
   - Artist Service
@@ -100,6 +105,7 @@ All of the repositories provide `I_XXX_Repository` interface, and all of them re
   - Playlist Track Service
   - Track Streaming Service
   - Followed Artists Service
+  - Monthly Stats Service
 - Data Access Components:
   - User Repository
   - Session Repository
