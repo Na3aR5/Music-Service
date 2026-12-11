@@ -22,7 +22,7 @@ Components, that accept UI queries and pass them into the server:
 
 Server services, that accept client queries and execute them:
 - `Auth Service` - service, that executes user registration and login. Also creates sessions
-- `Artist Service` - service, that executes tracks and albums publishing, manages artist profile, updates artist's listen statistic
+- `Artist Service` - service, that executes tracks and albums publishing, manages artist profile
 - `Followed Artists Service` - service, that executes follow/unfollow artist queries
 - `Playlist Service` - service, that executes all playlist management queries (creation, deletion)
 - `Playlist Track Service` service, that manages playlists' tracks specifically (track addition / removal, tracks position management)
@@ -51,28 +51,29 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 
 ## Component Interfaces
 
-| Component                   | Provided Interface         | Required Interface  |
-|-----------------------------|----------------------------|---------------------|
-| Auth Provider               | IAuthProvider              | -                   |
-| Cloud Storage               | IStorage                   | -                   |
-| PostgreSQL Database         | IDatabase                  | -                   |
-| Auth Interface              | -                          | ISessionAPI         |
-| Artist Profile Interface    | -                          | IArtistAPI          |
-| Followed Artists Interface  | -                          | IArtistFollowersAPI |
-| Track Player Interface      | -                          | IPlaybackAPI        |
-| Playlist Interface          | -                          | IPlaylistAPI        |
-| Session Controller          | ISessionAPI                | IAuthentication     |
-| Artist Controller           | IArtistAPI                 | IArtistManagement   |
-| Followed Artists Controller | IArtistFollowersAPI        | IArtistFollowersManagement |
-| Playback Controller         | IPlaybackAPI               | IPlaybackManagement |
-| Playlist Controller         | IPlaylistAPI               | IPlaylistManagement |
-| Auth Service                | IAuthentication            | IUserRepository, ISessionRepository, IAuthProvider |
-| Artist Service              | IArtistManagement          | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
-| Followed Artists Service    | IArtistFollowersManagement | IUserRepository, IArtistRepository, IArtistFollowerRepository |
-| Playlist Service            | IPlaylistManagement        | IPlaylistRepository, ITrackRepository |
-| Playlist Track Service      | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
-| Playback Service            | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
-| Track Streaming Service     | ITrackStreaming            | ITrackRepository, IStorage |
+| Component                    | Provided Interface         | Required Interface  |
+|------------------------------|----------------------------|---------------------|
+| Auth Provider                | IAuthProvider              | -                   |
+| Cloud Storage                | IStorage                   | -                   |
+| Monthly Statistics Scheduler | IMonthlyStatsScheduler     | -                   |
+| PostgreSQL Database          | IDatabase                  | -                   |
+| Auth Interface               | -                          | ISessionAPI         |
+| Artist Profile Interface     | -                          | IArtistAPI          |
+| Followed Artists Interface   | -                          | IArtistFollowersAPI |
+| Track Player Interface       | -                          | IPlaybackAPI        |
+| Playlist Interface           | -                          | IPlaylistAPI        |
+| Session Controller           | ISessionAPI                | IAuthentication     |
+| Artist Controller            | IArtistAPI                 | IArtistManagement   |
+| Followed Artists Controller  | IArtistFollowersAPI        | IArtistFollowersManagement |
+| Playback Controller          | IPlaybackAPI               | IPlaybackManagement |
+| Playlist Controller          | IPlaylistAPI               | IPlaylistManagement |
+| Auth Service                 | IAuthentication            | IUserRepository, ISessionRepository, IAuthProvider |
+| Artist Service               | IArtistManagement          | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
+| Followed Artists Service     | IArtistFollowersManagement | IUserRepository, IArtistRepository, IArtistFollowerRepository |
+| Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository |
+| Playlist Track Service       | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
+| Playback Service             | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
+| Track Streaming Service      | ITrackStreaming            | ITrackRepository, IStorage |
 
 All of the repositories provide `I_XXX_Repository` interface, and all of them require `IDatabase` interface. <br>
 
@@ -114,3 +115,4 @@ All of the repositories provide `I_XXX_Repository` interface, and all of them re
 ### Outside System
 - Auth Provider
 - Cloud Storage
+- Monthly Statistics Scheduler
