@@ -90,8 +90,16 @@ Represents an artist's listening statistics for a particular month.
 
 `play_count` represents the total number of plays across all tracks belonging to the artist during the specified month.
 
+### UserSession
+
+Represents an user session with the server.
+
+* `user_id` - **PK, FK**
+* `session_token`
+
 ## 3. Relationships
 
+* A **User** may have zero on one **UserSession** sessions. Each session belongs to exactly one **User**.
 * A **User** may have zero or one **Artist** profile. Each **Artist** profile belongs to exactly one **User**.
 * An **Artist** may publish zero or many **Albums**. Each **Album** belongs to exactly one **Artist**.
 * An **Artist** may publish zero or many **Tracks**. Each **Track** belongs to exactly one **Artist**.
