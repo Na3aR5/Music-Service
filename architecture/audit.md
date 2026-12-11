@@ -32,3 +32,36 @@
 | PostgreSQL Database         | All persistent entities | - | Persistent data storage |
 | Auth Provider               | - | FR-01, FR-02 | Third-party authentication |
 | Cloud Storage               | - | FR-03, FR-14 | Uploading and retrieving audio files |
+
+## Dependencies
+
+| Dependency | Purpose |
+|---|---|
+| Auth Interface → Session Controller | Sends registration and login requests |
+| Artist Profile Interface → Artist Controller | Sends artist profile and publishing requests |
+| Followed Artists Interface → Followed Artists Controller | Sends follow/unfollow requests |
+| Track Player Interface → Playback Controller | Sends playback commands |
+| Playlist Interface → Playlist Controller | Sends playlist management requests |
+| Session Controller → Auth Service | Delegates authentication operations |
+| Artist Controller → Artist Service | Delegates artist management and publishing |
+| Followed Artists Controller → Followed Artists Service | Delegates follow/unfollow operations |
+| Playback Controller → Playback Service | Delegates playback operations |
+| Playlist Controller → Playlist Service | Delegates playlist operations |
+| Playlist Service → Playlist Track Service | Delegates playlist track management |
+| Auth Service → User Repository | Accesses user data |
+| Auth Service → Session Repository | Manages sessions |
+| Auth Service → Auth Provider | Performs third-party authentication |
+| Artist Service → Artist Repository | Accesses artist profiles |
+| Artist Service → Track Repository | Manages track metadata |
+| Artist Service → Album Repository | Manages album metadata |
+| Artist Service → Cloud Storage | Stores uploaded audio files |
+| Followed Artists Service → Artist Follower Repository | Manages artist-follow relationships |
+| Playlist Service → Playlist Repository | Manages playlists |
+| Playlist Track Service → Playlist Track Repository | Manages playlist tracks |
+| Track Streaming Service → Track Repository | Retrieves track metadata |
+| Track Streaming Service → Cloud Storage | Retrieves audio files |
+| Playback Service → Artist Stats Repository | Updates listening statistics |
+| Playback Service → Track Streaming Service | Requests audio streaming |
+| All Repositories → PostgreSQL Database | Reads and writes persistent data |
+
+
