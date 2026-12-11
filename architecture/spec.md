@@ -67,7 +67,7 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Session Controller           | ISessionAPI                | IAuthentication     |
 | Artist Controller            | IArtistAPI                 | IArtistManagement   |
 | Followed Artists Controller  | IArtistFollowersAPI        | IArtistFollowersManagement |
-| Monthly Stats Controller     | IMonthlyStatsAPI           | IMonthlyStatsScheduler |
+| Monthly Stats Controller     | IMonthlyStatsAPI           | IMonthlyStatsManagement |
 | Playback Controller          | IPlaybackAPI               | IPlaybackManagement |
 | Playlist Controller          | IPlaylistAPI               | IPlaylistManagement |
 | Auth Service                 | IAuthentication            | IUserRepository, ISessionRepository, IAuthProvider |
