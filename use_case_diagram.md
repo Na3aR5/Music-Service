@@ -7,7 +7,6 @@ actor "User" as U
 actor "Anonymous user" as AU
 actor "Authenticated user" as EU
 actor "Artist" as AR
-actor "Audio Delivery Service" as ADS
 actor "Monthly Statistics Scheduler" as MSS
 
 AU -|> U
@@ -53,7 +52,6 @@ EU --> ViewStats
 AR --> PublishAlbum
 AR --> PublishTrack
 
-ADS --> Play
 Play ..> PlayError : <<extend>>
 
 MSS --> PrepareStats
