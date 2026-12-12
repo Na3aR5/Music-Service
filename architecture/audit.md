@@ -40,32 +40,45 @@
 | Dependency | Purpose |
 |---|---|
 | Auth Interface → Session Controller | Sends registration and login requests |
-| Artist Profile Interface → Artist Controller | Sends artist profile and publishing requests |
+| Artist Profile Interface → Artist Controller | Sends artist profile and music publishing requests |
 | Followed Artists Interface → Followed Artists Controller | Sends follow/unfollow requests |
 | Track Player Interface → Playback Controller | Sends playback commands |
+| Track Player Interface → Track Streaming Service | Receives audio stream |
 | Playlist Interface → Playlist Controller | Sends playlist management requests |
-| Session Controller → Auth Service | Delegates authentication operations |
-| Artist Controller → Artist Service | Delegates artist management and publishing |
+| Session Controller → Auth Service | Delegates authentication and session management |
+| Artist Controller → Artist Service | Delegates artist profile and music publishing operations |
 | Followed Artists Controller → Followed Artists Service | Delegates follow/unfollow operations |
-| Monthly Stats Controller → Monthly Stats Service | Delegates stats calculating |
+| Monthly Stats Controller → Monthly Stats Service | Delegates monthly statistics calculation |
 | Playback Controller → Playback Service | Delegates playback operations |
-| Playlist Controller → Playlist Service | Delegates playlist operations |
+| Playlist Controller → Playlist Service | Delegates playlist management operations |
+| Monthly Statistics Scheduler → Monthly Stats Controller | Triggers monthly statistics calculation |
 | Playlist Service → Playlist Track Service | Delegates playlist track management |
 | Auth Service → User Repository | Accesses user data |
-| Auth Service → Session Repository | Manages sessions |
+| Auth Service → Session Repository | Creates and manages user sessions |
 | Artist Service → Artist Repository | Accesses artist profiles |
 | Artist Service → Track Repository | Manages track metadata |
 | Artist Service → Album Repository | Manages album metadata |
-| Artist Service → Cloud Storage | Stores uploaded audio files |
+| Artist Service → Cloud Storage | Uploads audio files |
+| Followed Artists Service → User Repository | Retrieves user data |
+| Followed Artists Service → Artist Repository | Retrieves artist data |
 | Followed Artists Service → Artist Follower Repository | Manages artist-follow relationships |
-| Monthly Stats Service → Artist Repository | Requests artist info |
-| Monthly Stats Service → ArtistMonthlyStats | Manages artist monthly stats |
-| Playlist Service → Playlist Repository | Manages playlists |
-| Playlist Track Service → Playlist Track Repository | Manages playlist tracks |
-| Track Streaming Service → Track Repository | Retrieves track metadata |
-| Track Streaming Service → Cloud Storage | Retrieves audio files |
-| Playback Service → Artist Stats Repository | Updates listening statistics |
+| Monthly Stats Service → Artist Repository | Retrieves artist information |
+| Monthly Stats Service → Artist Stats Repository | Stores and retrieves monthly statistics |
+| Playlist Service → Playlist Repository | Creates and deletes playlists |
+| Playlist Service → Track Repository | Validates tracks added to playlists |
+| Playlist Track Service → Playlist Repository | Accesses playlists when managing their tracks |
+| Playlist Track Service → Track Repository | Retrieves track information |
+| Playlist Track Service → Playlist Track Repository | Adds, removes, and reorders playlist tracks |
 | Playback Service → Track Streaming Service | Requests audio streaming |
-| All Repositories → PostgreSQL Database | Reads and writes persistent data |
-
-
+| Playback Service → Artist Stats Repository | Updates listening statistics |
+| Track Streaming Service → Track Repository | Retrieves track metadata and storage references |
+| Track Streaming Service → Cloud Storage | Retrieves audio files |
+| User Repository → PostgreSQL Database | Reads and writes user data |
+| Session Repository → PostgreSQL Database | Reads and writes user session data |
+| Artist Repository → PostgreSQL Database | Reads and writes artist data |
+| Album Repository → PostgreSQL Database | Reads and writes album data |
+| Track Repository → PostgreSQL Database | Reads and writes track metadata |
+| Artist Follower Repository → PostgreSQL Database | Reads and writes artist-follow relationships |
+| Playlist Repository → PostgreSQL Database | Reads and writes playlist data |
+| Playlist Track Repository → PostgreSQL Database | Reads and writes playlist track data |
+| Artist Stats Repository → PostgreSQL Database | Reads and writes artist monthly statistics |
