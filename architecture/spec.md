@@ -52,13 +52,14 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 
 - `Cloud Storage` - external storage system used for storing and retrieving audio files.
 - `Monthly Statistics Scheduler` - external system that triggers monthly artist statistics processing.
+- `PostgreSQL Database` - persistent data storage
 
 ## Component Interfaces
 
 | Component                    | Provided Interface         | Required Interface  |
 |------------------------------|----------------------------|---------------------|
-| (External) Cloud Storage                | IStorage                   | -                   |
-| (External) Monthly Statistics Scheduler | -                          | IMonthlyStatsAPI    |
+| Cloud Storage                | IStorage                   | -                   |
+| Monthly Statistics Scheduler | -                          | IMonthlyStatsAPI    |
 | PostgreSQL Database          | IDatabase                  | -                   |
 | Auth Interface               | -                          | ISessionAPI         |
 | Artist Profile Interface     | -                          | IArtistAPI          |
@@ -122,3 +123,4 @@ All of the repositories provide `I_XXX_Repository` interface, and all of them re
 ### Outside System
 - Cloud Storage
 - Monthly Statistics Scheduler
+- PostgreSQL Database
