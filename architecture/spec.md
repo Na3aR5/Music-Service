@@ -21,48 +21,49 @@ Components, that accept UI queries and pass them into the server:
 
 ## Services
 
-Server services, that accept client queries and execute them:
-- `Auth Service` - service, that execuctes user registration and login using credentials only (email, name, password)
-- `Artist Service` - service, that executes tracks and albums publishing, manages artist profile
-- `Followed Artists Service` - service, that executes follow/unfollow artist queries
-- `Monthly Stats Service` - service, that calculates artist's monthly statistic
-- `Playlist Service` - service, that executes all playlist management queries (creation, deletion)
-- `Playback Service` - service, that executes all playback relative queries (stop, play, next/previous track)
-- `Playlist Track Service` service, that manages playlists' tracks specifically (track addition / removal, tracks position management)
-- `Track Streaming Service` - service, that streams track playback data, which `Track Player Interface` should accept
+Server-side business services that implement application logic and process requests received from API controllers:
+- `Auth Service` - service that handles user registration and login using credentials only (email and password for login; name, email, and password for registration). It also creates and manages user sessions.
+- `Artist Service` - service that manages artist profiles and handles track and album publishing.
+- `Followed Artists Service` - service that handles artist follow and unfollow operations.
+- `Monthly Stats Service` - service that calculates monthly artist statistics and stores the results.
+- `Playlist Service` - service that handles playlist creation and deletion. It delegates playlist track operations to Playlist Track Service.
+- `Playback Service` - service that handles playback operations, including playing, pausing, stopping, skipping to the next or previous track, and volume control.
+- `Playlist Track Service` - service that manages tracks within playlists, including adding, removing, and reordering tracks.
+- `Track Streaming Service` - service that retrieves audio files from Cloud Storage and streams audio data to the Track Player Interface.
 
 ## Data Access
 
-Repositories to access data:
-- `User Repository` - repository, that provides access to manage registrated users
-- `Artist Repository` - repository, that provides access to manage existing user's artist profiles
-- `Album Repository` - repository, that provides access to manage artist's published albums
-- `Track Repository` - repository, that provides access to manage artist's published tracks
-- `Artist Follower Repository` - repository, that provides access to manage artists followers
-- `Playlist Repository` - repository, that provides access to manage user's playlists
-- `Playlist Track Repository` - repository, that provides access to playlists' tracks specifically
-- `Artist Stats Repository` - repository, that provides access to manage artist's listen statistics
-- `Session Repository` - repository, that provides access to manage sessions between client and server
+Repositories responsible for accessing and managing persistent application data:
+
+- `User Repository` - provides access to registered user data.
+- `Artist Repository` - provides access to artist profiles.
+- `Album Repository` - provides access to published albums.
+- `Track Repository` - provides access to published track metadata.
+- `Artist Follower Repository` - provides access to artist follower relationships.
+- `Playlist Repository` - provides access to user playlists.
+- `Playlist Track Repository` - provides access to tracks belonging to playlists and their positions.
+- `Artist Stats Repository` - provides access to monthly artist statistics.
+- `Session Repository` - provides access to user sessions stored in the database.
 
 ## Database
 Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, playlists, artist stats and sessions.
 
 ## External Integrations
 
-- `Cloud Storage` - track files storing
-- `Monthly Statistics Scheduler` - schedules calculation of artist's monthly statistic
+- `Cloud Storage` - external storage system used for storing and retrieving audio files.
+- `Monthly Statistics Scheduler` - external system that triggers monthly artist statistics processing.
 
 ## Component Interfaces
 
 | Component                    | Provided Interface         | Required Interface  |
 |------------------------------|----------------------------|---------------------|
-| <<external>> Cloud Storage                | IStorage                   | -                   |
-| <<external>> Monthly Statistics Scheduler | -                          | IMonthlyStatsAPI    |
+| (External) Cloud Storage                | IStorage                   | -                   |
+| (External) Monthly Statistics Scheduler | -                          | IMonthlyStatsAPI    |
 | PostgreSQL Database          | IDatabase                  | -                   |
 | Auth Interface               | -                          | ISessionAPI         |
 | Artist Profile Interface     | -                          | IArtistAPI          |
 | Followed Artists Interface   | -                          | IArtistFollowersAPI |
-| Track Player Interface       | -                          | IPlaybackAPI        |
+| Track Player Interface       | -                          | IPlaybackAPI, IAudioStream |
 | Playlist Interface           | -                          | IPlaylistAPI        |
 | Session Controller           | ISessionAPI                | IAuthentication     |
 | Artist Controller            | IArtistAPI                 | IArtistManagement   |
@@ -74,10 +75,10 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Artist Service               | IArtistManagement          | IArtistRepository, ITrackRepository, IAlbumRepository, IStorage |
 | Followed Artists Service     | IArtistFollowersManagement | IUserRepository, IArtistRepository, IArtistFollowerRepository |
 | Monthly Stats Service        | IMonthlyStatsManagement    | IArtistRepository, IArtistStatsRepository |
-| Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository, IPlaylistTrackManagement |
+| Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository, IPlaylistTrackManagement |
 | Playlist Track Service       | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
 | Playback Service             | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
-| Track Streaming Service      | ITrackStreaming            | ITrackRepository, IStorage |
+| Track Streaming Service      | ITrackStreaming, IAudioStream | ITrackRepository, IStorage |
 
 All of the repositories provide `I_XXX_Repository` interface, and all of them require `IDatabase` interface. <br>
 
