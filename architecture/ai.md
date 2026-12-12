@@ -22,3 +22,8 @@ Generated component diagram: https://github.com/Na3aR5/Music-Service/commit/566f
 ## Prompt 3
 ### Prompt Message
 Проаналізуй виправлений spec.md та audit.md. Якщо є якісь описки, невідповідності або неоднозначності - скажи. <br>
+
+### Result
+- Services and repositories definitions were rewritten for better understanding
+- Updated component interface table
+- Updated dependency table in `audit.md`
