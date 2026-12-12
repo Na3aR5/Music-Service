@@ -63,7 +63,7 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Auth Interface               | -                          | ISessionAPI         |
 | Artist Profile Interface     | -                          | IArtistAPI          |
 | Followed Artists Interface   | -                          | IArtistFollowersAPI |
-| Track Player Interface       | -                          | IPlaybackAPI, IAudioStream |
+| Track Player Interface       | -                          | IPlaybackAPI        |
 | Playlist Interface           | -                          | IPlaylistAPI        |
 | Session Controller           | ISessionAPI                | IAuthentication     |
 | Artist Controller            | IArtistAPI                 | IArtistManagement   |
@@ -78,7 +78,7 @@ Chosen database is `PostgreSQL`, that stores users, artists, tracks, albums, pla
 | Playlist Service             | IPlaylistManagement        | IPlaylistRepository, ITrackRepository, IPlaylistTrackManagement |
 | Playlist Track Service       | IPlaylistTrackManagement   | IPlaylistRepository, ITrackRepository, IPlaylistTrackRepository |
 | Playback Service             | IPlaybackManagement        | ITrackStreaming, IArtistStatsRepository |
-| Track Streaming Service      | ITrackStreaming, IAudioStream | ITrackRepository, IStorage |
+| Track Streaming Service      | ITrackStreaming            | ITrackRepository, IStorage |
 
 All of the repositories provide `I_XXX_Repository` interface, and all of them require `IDatabase` interface. <br>
 
