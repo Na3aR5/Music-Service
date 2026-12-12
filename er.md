@@ -10,6 +10,11 @@ erDiagram
         datetime created_at
     }
 
+    UserSession {
+        int user_id PK,FK
+        string session_token
+    }
+
     Artist {
         int artist_id PK
         int user_id FK
@@ -65,6 +70,7 @@ erDiagram
     }
 
     User ||--o| Artist : "has profile"
+    User ||--o| UserSession : "has"
     Artist ||--o{ Album : "publishes"
     Artist ||--o{ Track : "publishes"
     Album o|--o{ Track : "contains"
