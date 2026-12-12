@@ -27,3 +27,7 @@ Generated component diagram: https://github.com/Na3aR5/Music-Service/commit/566f
 - Services and repositories definitions were rewritten for better understanding
 - Updated component interface table
 - Updated dependency table in `audit.md`
+
+## Prompt 4
+### Prompt Message
+Згенеруй діаграму компонентів на основі зроблених виправлень та додавши порти на межі системи.
